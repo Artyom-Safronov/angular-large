@@ -1,0 +1,59 @@
+<div class="login-form">
+    <h2 class="login-title">{{ "auth.signIn" | translate }}</h2>
+    <p class="login-subtitle">{{ "auth.loginSubtitle" | translate }}</p>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="p-fluid">
+        <div class="field mb-4">
+            <label for="username">Login</label>
+            <input
+                id="username"
+                type="text"
+                pInputText
+                formControlName="username"
+                placeholder="admin"
+                class="w-full mt-1"
+            />
+        </div>
+
+        <div class="field mb-4">
+            <label for="password">{{ "auth.password" | translate }}</label>
+            <p-password
+                inputId="password"
+                formControlName="password"
+                [toggleMask]="true"
+                [feedback]="false"
+                styleClass="w-full mt-1"
+                inputStyleClass="w-full"
+            ></p-password>
+        </div>
+
+        <div *ngIf="loginError" class="mb-3 p-error text-sm">
+            Invalid login or password
+        </div>
+
+        <div class="flex align-items-center justify-content-between mb-4">
+            <div class="flex align-items-center gap-2">
+                <p-checkbox formControlName="remember" [binary]="true" inputId="remember"></p-checkbox>
+                <label for="remember">{{ "auth.rememberMe" | translate }}</label>
+            </div>
+            <a routerLink="/auth/forgot-password" class="text-primary text-sm">
+                {{ "auth.forgotPassword" | translate }}
+            </a>
+        </div>
+
+        <p-button
+            type="submit"
+            [label]="'auth.signIn' | translate"
+            styleClass="w-full"
+            [loading]="loading"
+            [disabled]="form.invalid"
+        ></p-button>
+    </form>
+
+    <div class="text-center mt-4">
+        <span class="text-secondary text-sm">
+            {{ "auth.noAccount" | translate }}
+            <a routerLink="/auth/register" class="text-primary">{{ "auth.register" | translate }}</a>
+        </span>
+    </div>
+</div>

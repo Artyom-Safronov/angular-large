@@ -1,0 +1,48 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "outDir": "./dist/out-tsc",
+    "sourceMap": true,
+    "esModuleInterop": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "experimentalDecorators": true,
+    "noEmitHelpers": true,
+    "importHelpers": true,
+    "target": "ES2022",
+    "typeRoots": [
+      "node_modules/@types"
+    ],
+    "lib": [
+      "es2019",
+      "dom"
+    ],
+    "baseUrl": "src",
+    "skipLibCheck": true,
+    "paths": {
+      "@common/*": [
+        "common/*"
+      ],
+      "@core/*": [
+        "app/core/*"
+      ],
+      "@shared/*": [
+        "app/shared/*"
+      ],
+      "@features/*": [
+        "app/features/*"
+      ],
+      "@environments/*": [
+        "environments/*"
+      ]
+    },
+    "types": [
+      "node"
+    ],
+    "module": "es2020",
+    "useDefineForClassFields": false
+  },
+  "exclude": [
+    "**/*.spec.ts"
+  ]
+}
